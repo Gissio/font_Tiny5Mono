@@ -19,7 +19,7 @@ Tiny5 Mono excels at evoking retro-futurism, constrained-tech nostalgia and clea
 - Embedded systems, firmware and device displays
 - Debug overlays and HUDs in pixel art and lo-fi games
 
-It shares the broad language support of Tiny5, covering **Latin, Greek, Cyrillic and Armenian scripts** across **974 languages**, and adds complete sets of **box-drawing characters and block elements**, plus the sextants and much of **Symbols for Legacy Computing**, the **Powerline** symbols and their common extras for shell prompts and status lines, and **progress bar and spinner glyphs** (U+EE00–U+EE0B, as in Fira Code), for a total of **4,968 glyphs**. It also has **small caps** for Latin and Cyrillic, and a **slashed zero** (the `zero` feature) as an alternative to the default dotted zero.
+It shares the broad language support of Tiny5, covering the **Latin, Greek, Cyrillic, Armenian and Hebrew (unpointed) scripts** across **975 languages**. On top of that come complete sets of **box-drawing characters and block elements**, the sextants and much of **Symbols for Legacy Computing**, the **Powerline** symbols and their common extras for shell prompts and status lines, and **progress bar and spinner glyphs** (U+EE00–U+EE0B, as in Fira Code), for a total of **5,004 glyphs**. It also has **small caps** for Latin and Cyrillic, and a **slashed zero** (the `zero` feature) as an alternative to the default dotted zero.
 
 **Tiny5 Code** is Tiny5 Mono with **programming ligatures**. It joins 77 common operators, such as `<=`, `!=`, `===`, `++`, `??`, `?.`, `::`, `>>`, `|>`, `<*>`, `</>`, `#[` and `<!--`, into single shapes that span their cells, draws **arrows and lines of any length**, such as `->`, `<-->`, `==>`, `<==>`, `|->`, `->-`, `=/=`, `####` and `__`, and sets the `x` of `1920x1080` and `0xFF` as `×` and centers the colon of `10:30`. Every glyph keeps its cell, so columns stay aligned and the cursor still moves one character at a time. A ligature only forms where nothing next to it continues it, so `++` joins in `i++;` but `++++` stays as typed. Turn on font ligatures in your editor or terminal to use them.
 
@@ -56,26 +56,6 @@ If you want to build fonts manually on your own computer:
 - `make proof` will generate HTML proof files.
 
 The specimen images and videos in `documentation/` are made by `python documentation/build-specimen.py`, which also needs [Mitsuba 3](https://www.mitsuba-renderer.org) (`pip install mitsuba`) and [ffmpeg](https://ffmpeg.org) on the PATH.
-
-## Changelog
-
-### 3.002
-
-- Added Tiny5 Code, Tiny5 Mono with 77 programming ligatures, arrows and lines of any length, and contextual `×` and centered colon between digits.
-- Added a slashed zero, available with the OpenType `zero` feature.
-- Added progress bar and spinner glyphs at U+EE00–U+EE0B, the private use code points Fira Code assigns them.
-- Redrew 239 glyphs, mostly math operators, Miscellaneous Symbols, Dingbats and Symbols for Legacy Computing Supplement, as well as `{` `}`, which are now wider for legibility, U+2030, U+2031, U+A726 and U+A727.
-- Repositioned U+23D2, U+23D4, U+2768 and U+2774.
-
-### 3.001
-
-- Added CRT, LCD and Matrix bold, italic and bold+italic static fonts.
-- Removed U+00AD glyph.
-- Decreased bold weight.
-
-### 3.000
-
-- First release.
 
 ## License
 

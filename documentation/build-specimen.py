@@ -1535,21 +1535,33 @@ MATRIX_PATCH_LEVEL = 165        # ink level of the faintest patch, of 255
 MATRIX_WEAK_PINS = 2            # print head pins that strike faintly
 
 # The branches, each with its units, revenue and change on last quarter,
-# sorted as a computer sorts them, by code point: Greek and Cyrillic last.
-# The totals, the change overall and the shares are worked out from these
+# sorted as a computer sorts them, by code point: Greek, Cyrillic, Armenian
+# and Hebrew last. The totals, the change overall and the shares are worked
+# out from these
 REPORT_TITLE = "SALES BY BRANCH, Q3"
 REPORT_BRANCHES = [
     ("Győr", 712, 1281600, 6.4),
     ("Hà Nội", 1046, 1569000, 18.2),
     ("İstanbul", 1318, 2240600, 9.7),
-    ("Kraków", 932, 1677600, 11.8),
     ("München", 1284, 2311200, 4.2),
-    ("Reykjavík", 268, 589600, -2.1),
     ("São Paulo", 1105, 1878500, 7.5),
     ("Αθήνα", 547, 984600, -0.8),
     ("София", 623, 1059100, 3.3),
+    ("Երևան", 489, 880200, 5.1),
+    ("תל אביב", 874, 1573200, 12.6),
 ]
 REPORT_SHARE_CELLS = 12         # the longest share bar, in cells
+
+# A run of Hebrew: its letters, with the spaces between them
+HEBREW_RUN = re.compile(r"[֐-׿](?:[֐-׿ ]*[֐-׿])?")
+
+
+def visual(text):
+    """Return text in visual order, as the printers of the time took Hebrew:
+    each run of Hebrew reversed, so that it reads right to left in a line
+    printed left to right. The screen is set cell by cell, with no
+    bidirectional layout."""
+    return HEBREW_RUN.sub(lambda match: match.group()[::-1], text)
 
 
 def share_bar(fraction, cells):
@@ -1567,7 +1579,7 @@ def compose_report():
     revenue drawn as a bar against the largest, and the totals under a double
     rule. Returns the lines."""
     def row(branch, units, revenue, change, bar=""):
-        return f"{branch:<10}{units:>7,}{revenue:>12,}{change:>+8.1f}%  {bar}"
+        return f"{visual(branch):<10}{units:>7,}{revenue:>12,}{change:>+8.1f}%  {bar}"
 
     top = max(revenue for _, _, revenue, _ in REPORT_BRANCHES)
     rows = [row(*branch, share_bar(branch[2] / top, REPORT_SHARE_CELLS))
