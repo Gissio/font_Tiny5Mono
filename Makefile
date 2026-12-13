@@ -6,11 +6,14 @@ DRAWBOT_OUTPUT=$(shell ls documentation/*.py | sed 's/\.py/.png/g')
 sources/Tiny5Mono.bdf: venv sources/Tiny5Mono.kbitx
 	. venv/bin/activate; python3 scripts/kbitx2bdf.py "sources/Tiny5Mono.kbitx" "sources/Tiny5Mono.bdf"
 
-sources/Tiny5Mono.designspace: venv sources/Tiny5Mono.bdf sources/Tiny5Mono-build-config.yaml
-	. venv/bin/activate; python3 -m scripts.bdf2ufo.cli -v -c "sources/Tiny5Mono-build-config.yaml" "sources/Tiny5Mono.bdf" "sources"
+sources/Tiny5Mono-anchors.yaml: venv sources/Tiny5Mono.kbitx sources/Tiny5Mono-anchor-overrides.yaml scripts/build-anchors.py
+	. venv/bin/activate; python3 scripts/build-anchors.py "sources/Tiny5Mono.kbitx" "sources/Tiny5Mono-anchor-overrides.yaml" "sources/Tiny5Mono-anchors.yaml" --test "documentation/anchor-test.txt" --family "Tiny5 Mono"
 
-sources/Tiny5Code.designspace: venv sources/Tiny5Mono.bdf sources/Tiny5Mono-build-config.yaml sources/Tiny5Code-build-config.yaml
-	. venv/bin/activate; python3 -m scripts.bdf2ufo.cli -v -c "sources/Tiny5Mono-build-config.yaml" -c "sources/Tiny5Code-build-config.yaml" "sources/Tiny5Mono.bdf" "sources"
+sources/Tiny5Mono.designspace: venv sources/Tiny5Mono.bdf sources/Tiny5Mono-build-config.yaml sources/Tiny5Mono-anchors.yaml
+	. venv/bin/activate; python3 -m scripts.bdf2ufo.cli -v -c "sources/Tiny5Mono-build-config.yaml" -c "sources/Tiny5Mono-anchors.yaml" "sources/Tiny5Mono.bdf" "sources"
+
+sources/Tiny5Code.designspace: venv sources/Tiny5Mono.bdf sources/Tiny5Mono-build-config.yaml sources/Tiny5Code-build-config.yaml sources/Tiny5Mono-anchors.yaml
+	. venv/bin/activate; python3 -m scripts.bdf2ufo.cli -v -c "sources/Tiny5Mono-build-config.yaml" -c "sources/Tiny5Code-build-config.yaml" -c "sources/Tiny5Mono-anchors.yaml" "sources/Tiny5Mono.bdf" "sources"
 
 index.html: venv build.stamp scripts/update-index.py
 	. venv/bin/activate; python3 scripts/update-index.py index.html --family "Tiny5 Mono" "fonts/variable/Tiny5Mono[BLED,JITT,ROND,wdth,wght].ttf" "fonts/variable/Tiny5Mono-Italic[BLED,JITT,ROND,wdth,wght].ttf"

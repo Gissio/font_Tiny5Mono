@@ -1,0 +1,127 @@
+# Anchors that replace the rules of scripts/build-anchors.py, which writes
+# Tiny5Mono-anchors.yaml from the .kbitx source and this file.
+# The position is given in pixel units, relative to the glyph's origin
+# (bottom-left corner). A precomposed letter follows the column of its base
+# letter, so an override of "l" also moves the marks of "ḷ".
+custom_anchors:
+  # Latin: over or under the stem, or under the hook
+  "J": # Capital j
+    "top": [3, 6]
+  "f": # Small f
+    "bottom": [1, -1]
+  "l": # Small l
+    "bottom": [3, -1]
+  "t": # Small t
+    "top": [1, 6]
+  "\u0110": # Capital d with stroke, as capital d
+    "top": [3, 6]
+    "bottom": [3, -1]
+  "\u014a": # Capital eng
+    "bottom": [2, -3]
+  "\u014b": # Small eng
+    "bottom": [2, -3]
+  "\u0196": # Capital iota
+    "top": [2, 6]
+  "\u019d": # Capital n with left hook
+    "top": [3, 6]
+    "bottom": [3, -2]
+  "\u0237": # Small dotless j
+    "top": [3, 5]
+  "\u0269": # Small iota
+    "top": [2, 5]
+  "\u1d0a": # Small capital j
+    "top": [3, 5]
+
+  # Latin small caps
+  "uni0269.sc": # Small capital iota
+    "top": [2, 5]
+  "uni0272.sc": # Small capital n with left hook
+    "top": [3, 5]
+    "bottom": [3, -2]
+  "uni0458.sc": # Small capital je
+    "top": [3, 5]
+
+  # Greek
+  "\u03b9": # Small iota
+    "bottom": [3, -1]
+  # Eta: the iota subscript sits right under the bowl, beside the
+  # descender, as drawn in the precomposed letters
+  "\u03b7": # Small eta
+    "bottom": [2, -1]
+  "\u03ae": # Small eta with tonos
+    "bottom": [2, -1]
+  "\u1f22": # Small eta with psili and varia
+    "bottom": [2, -1]
+  "\u1f23": # Small eta with dasia and varia
+    "bottom": [2, -1]
+  "\u1f24": # Small eta with psili and oxia
+    "bottom": [2, -1]
+  "\u1f25": # Small eta with dasia and oxia
+    "bottom": [2, -1]
+  "\u1f20": # Small eta with psili
+    "bottom": [2, -1]
+  "\u1f21": # Small eta with dasia
+    "bottom": [2, -1]
+  "\u1f26": # Small eta with psili and perispomeni
+    "bottom": [2, -1]
+  "\u1f27": # Small eta with dasia and perispomeni
+    "bottom": [2, -1]
+  "\u1f74": # Small eta with varia
+    "bottom": [2, -1]
+  "\u1fc6": # Small eta with perispomeni
+    "bottom": [2, -1]
+
+  # Spacing marks with a combining mark above them
+  "\u00a8": # Diaeresis
+    "top": [2, 7]
+  "\u1fbf": # Greek psili
+    "top": [4, 4]
+  "\u1ffe": # Greek dasia
+    "top": [5, 4]
+
+  # Hebrew. Dagesh (center) moves clear of the strokes where the letter has
+  # room; holam (topLeft) goes above the ascender of lamed.
+  "\u05d0": # Alef
+    "center": [2, 3]
+  "\u05d1": # Bet
+    "center": [0, 1]
+  "\u05d2": # Gimel
+    "center": [4, 2]
+  "\u05d3": # Dalet
+    "center": [1, 1]
+  "\u05d5": # Vav
+    "center": [0, 1]
+  "\u05d6": # Zayin
+    "center": [0, 1]
+  "\u05d8": # Tet
+    "center": [1, 3]
+  "\u05d9": # Yod
+    "center": [2, 0]
+  "\u05db": # Kaf
+    "center": [0, 1]
+  "\u05dc": # Lamed
+    "center": [0, 1]
+    "topLeft": [0, 6]
+  "\u05df": # Final nun
+    "center": [0, 1]
+  "\u05e0": # Nun
+    "center": [0, 2]
+  "\u05e2": # Ayin
+    "center": [2, 3]
+  "\u05e3": # Final pe
+    "center": [2, 0]
+  "\u05e5": # Final tsadi
+    "center": [0, 0]
+  "\u05e6": # Tsadi
+    "center": [2, 3]
+  "\u05ea": # Tav
+    "center": [2, 0]
+
+  # The dotted circle and the spaces: a mark on its own
+  "\u25cc": # Dotted circle
+    "ogonek": [3, 0]
+    "topRight": [3, 5]
+  " ": # Space
+    "topRight": [3, 5]
+  "\u00a0": # No-break space
+    "topRight": [3, 5]
